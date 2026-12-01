@@ -56,7 +56,7 @@ def rand_On_QR(N, n, k, seed=None, device=None, qp_unif_gen=None):
     """
     if qp_unif_gen is None: qp_unif_gen = qp.IIDStdUniform
     rng = agsutil.get_torch_rng(seed,device=device)
-    u = torch.from_numpy(qp_unif_gen(dimension=n*k,seed=seed)(N)).to(device)
+    u = torch.from_numpy(qp_unif_gen(dimension=n*k,seed=seed)(N)).to(device).to(torch.get_default_dtype())
     q = tf_On_QR(u,n,k)
     return q
 
@@ -104,7 +104,7 @@ def rand_Un_QR(N, n, k, seed=None, device=None, qp_unif_gen=None):
     """
     if qp_unif_gen is None: qp_unif_gen = qp.IIDStdUniform
     rng = agsutil.get_torch_rng(seed,device=device)
-    u = torch.from_numpy(qp_unif_gen(dimension=2*n*k,seed=seed)(N)).to(device)
+    u = torch.from_numpy(qp_unif_gen(dimension=2*n*k,seed=seed)(N)).to(device).to(torch.get_default_dtype())
     q = tf_Un_QR(u,n,k)
     return q
 
@@ -151,7 +151,7 @@ def rand_On_eig(N, n, k, seed=None, device=None, qp_unif_gen=None):
                  [ 0.9666,  0.0818,  0.2427]]])
     """
     if qp_unif_gen is None: qp_unif_gen = qp.IIDStdUniform
-    u = torch.from_numpy(qp_unif_gen(dimension=n*(n-1)//2+2*n,seed=seed)(N)).to(device)
+    u = torch.from_numpy(qp_unif_gen(dimension=n*(n-1)//2+2*n,seed=seed)(N)).to(device).to(torch.get_default_dtype())
     q = tf_On_eig(u,n,k)
     return q
 
@@ -198,7 +198,7 @@ def rand_Un_eig(N, n, k, seed=None, device=None, qp_unif_gen=None):
                  [-0.2250-0.0432j,  0.2931+0.8480j,  0.3613+0.1091j]]])
     """
     if qp_unif_gen is None: qp_unif_gen = qp.IIDStdUniform
-    u = torch.from_numpy(qp_unif_gen(dimension=n**2+n,seed=seed)(N)).to(device)
+    u = torch.from_numpy(qp_unif_gen(dimension=n**2+n,seed=seed)(N)).to(device).to(torch.get_default_dtype())
     q = tf_Un_eig(u,n,k)
     return q
 
@@ -281,6 +281,6 @@ def rand_Spn_SVD(N, n, k, seed=None, device=None, qp_unif_gen=None):
                   -0.0687-0.2563j, -0.5844-0.0523j]]])
     """
     if qp_unif_gen is None: qp_unif_gen = qp.IIDStdUniform
-    u = torch.from_numpy(qp_unif_gen(dimension=4*n**2,seed=seed)(N)).to(device)
+    u = torch.from_numpy(qp_unif_gen(dimension=4*n**2,seed=seed)(N)).to(device).to(torch.get_default_dtype())
     q = tf_Spn_SVD(u,n,k)
     return q
